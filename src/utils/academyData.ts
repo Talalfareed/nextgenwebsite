@@ -73,7 +73,7 @@ export const TRAINING_SCHEDULES: DivisionSchedule[] = [
   {
     id: 'rising-stars',
     label: 'Rising Stars',
-    ageRange: 'Ages 9–11',
+    ageRange: 'Ages 7–11',
     timeWindow: '9:00 AM – 12:00 PM',
     slots: [
       {
