@@ -1,0 +1,6 @@
+{
+  "name": "Unity Hoops Academy",
+  "description": "Basketball training academy dedicated to beginners and overlooked players building fundamentals, game IQ, and lasting confidence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

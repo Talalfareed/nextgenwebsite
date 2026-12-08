@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-charcoal: #15131C;
+  --color-charcoal-surface: #1E1B28;
+  --color-offwhite: #F7F5F0;
+  --color-offwhite-surface: #EFECE4;
+  --color-court-purple: #5B2FA6;
+  --color-court-purple-hover: #4B248E;
+  --color-championship-gold: #E5B240;
+  --color-championship-gold-hover: #D49E2A;
+  --color-court-orange: #E5B240;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    background-color: #F7F5F0;
+    color: #15131C;
+    font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  ::selection {
+    background-color: #E5B240;
+    color: #15131C;
+  }
+}
+
+.font-display {
+  font-family: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+}
+
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+}
