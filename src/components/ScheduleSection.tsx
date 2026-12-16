@@ -3,17 +3,23 @@ import { motion } from 'motion/react';
 import { ArrowRight, Check } from 'lucide-react';
 import {
   ACADEMY_BRAND,
+  CAMP_SESSIONS,
+  CampSessionId,
+  PRIMARY_CAMP,
   TRAINING_SCHEDULES,
   WINTER_CAMP_INFO,
+  getCampSessionById,
 } from '../utils/academyData';
 
 export function ScheduleSection() {
   const [activeDivisionId, setActiveDivisionId] = useState<'rising-stars' | 'next-generation'>(
     'rising-stars'
   );
+  const [selectedCampId, setSelectedCampId] = useState<CampSessionId>(PRIMARY_CAMP.id);
 
   const activeDivision =
     TRAINING_SCHEDULES.find((div) => div.id === activeDivisionId) ?? TRAINING_SCHEDULES[0];
+  const selectedCamp = getCampSessionById(selectedCampId);
 
   return (
     <section
@@ -161,26 +167,66 @@ export function ScheduleSection() {
               </ul>
             </div>
 
+            <div className="py-5 border-b border-[#15131C]/10">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#15131C]/60 mb-2.5">
+                Choose Camp Session
+              </p>
+              <div
+                role="tablist"
+                aria-label="Registration camp dates"
+                className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#F7F5F0] border border-[#15131C]/10"
+              >
+                {CAMP_SESSIONS.map((camp) => {
+                  const selected = camp.id === selectedCamp.id;
+                  return (
+                    <button
+                      key={camp.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => setSelectedCampId(camp.id)}
+                      className={`px-3 py-2 rounded-lg text-left transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#5B2FA6] ${
+                        selected
+                          ? 'bg-[#5B2FA6] text-[#FFFFFF] shadow-xs'
+                          : 'text-[#15131C]/75 hover:text-[#15131C]'
+                      }`}
+                    >
+                      <span className="block text-xs font-bold leading-tight whitespace-nowrap">
+                        {camp.label}
+                      </span>
+                      <span
+                        className={`block text-[11px] font-medium mt-0.5 whitespace-nowrap ${
+                          selected ? 'text-[#E5B240]' : 'text-[#5B2FA6]'
+                        }`}
+                      >
+                        {camp.shortDates}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             <div className="pt-5 space-y-4">
               <p className="text-xs sm:text-sm text-[#15131C]/74 leading-relaxed">
-                Complete the online form and send your {ACADEMY_BRAND.campFee} e-Transfer to{' '}
+                Complete the <span className="font-semibold text-[#15131C]">{selectedCamp.label} ({selectedCamp.shortDates})</span> form and send your {ACADEMY_BRAND.campFee} e-Transfer to{' '}
                 <a
                   href={`mailto:${ACADEMY_BRAND.email}`}
                   className="font-semibold text-[#5B2FA6] hover:underline break-all"
                 >
                   {ACADEMY_BRAND.email}
                 </a>{' '}
-                with your child&apos;s full name and age division. A portion of all proceeds is donated to{' '}
+                with your child&apos;s full name, age division, and camp dates. A portion of all proceeds is donated to{' '}
                 <span className="font-semibold text-[#15131C]">{ACADEMY_BRAND.communityPartner}</span>.
               </p>
 
               <a
-                href={ACADEMY_BRAND.registrationFormUrl}
+                href={selectedCamp.registrationFormUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-[#E5B240] hover:bg-[#D49E2A] text-[#15131C] text-sm font-bold tracking-tight transition-colors shadow-[0_10px_24px_rgba(229,178,64,0.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B2FA6]"
               >
-                <span>Open Registration Form</span>
+                <span>Register · {selectedCamp.shortDates}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>

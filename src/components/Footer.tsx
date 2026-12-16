@@ -1,4 +1,4 @@
-import { ACADEMY_BRAND, NAV_ITEMS } from '../utils/academyData';
+import { ACADEMY_BRAND, CAMP_SESSIONS, NAV_ITEMS } from '../utils/academyData';
 
 interface FooterProps {
   onNavigate: (href: string) => void;
@@ -59,12 +59,22 @@ export function Footer({ onNavigate }: FooterProps) {
               ))}
               <li>
                 <a
-                  href={ACADEMY_BRAND.registrationFormUrl}
+                  href={CAMP_SESSIONS[0].registrationFormUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#5B2FA6] hover:text-[#15131C] font-bold transition-colors"
                 >
-                  Reservation &amp; Info Form
+                  Second Camp (Dec 28–31)
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CAMP_SESSIONS[1].registrationFormUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#15131C]/78 hover:text-[#5B2FA6] font-medium transition-colors"
+                >
+                  Camp 1 (Dec 21–24)
                 </a>
               </li>
             </ul>
@@ -95,12 +105,22 @@ export function Footer({ onNavigate }: FooterProps) {
               <li className="text-[#15131C]/74">{ACADEMY_BRAND.address}</li>
               <li>
                 <a
-                  href={ACADEMY_BRAND.registrationFormUrl}
+                  href={CAMP_SESSIONS[0].registrationFormUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-semibold text-[#5B2FA6] hover:underline"
                 >
-                  Open Online Registration Form
+                  Register: Second Camp (Dec 28–31)
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CAMP_SESSIONS[1].registrationFormUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#15131C]/78 hover:text-[#5B2FA6] hover:underline"
+                >
+                  Register: Camp 1 (Dec 21–24)
                 </a>
               </li>
             </ul>

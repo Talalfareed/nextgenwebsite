@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, Phone } from 'lucide-react';
-import { ACADEMY_BRAND } from '../utils/academyData';
+import { ACADEMY_BRAND, CAMP_SESSIONS } from '../utils/academyData';
 import { FlowingBackgroundCanvas } from './FlowingBackgroundCanvas';
 
 export function FinalCtaSection() {
@@ -63,20 +63,30 @@ export function FinalCtaSection() {
           to lock in a capped 12–20 player spot at Jungle Courts, supporting {ACADEMY_BRAND.communityPartner}.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5 sm:gap-4">
           <a
-            href={ACADEMY_BRAND.registrationFormUrl}
+            href={CAMP_SESSIONS[0].registrationFormUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-lg bg-[#E5B240] hover:bg-[#D49E2A] text-[#15131C] text-base font-bold tracking-tight transition-colors duration-150 whitespace-nowrap shrink-0 shadow-[0_12px_28px_rgba(229,178,64,0.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B2FA6]"
+            className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-lg bg-[#E5B240] hover:bg-[#D49E2A] text-[#15131C] text-base font-bold tracking-tight transition-colors duration-150 whitespace-nowrap shrink-0 shadow-[0_12px_28px_rgba(229,178,64,0.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B2FA6]"
           >
-            <span>Reservation &amp; Info Form</span>
+            <span>Second Camp · Dec 28–31</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+
+          <a
+            href={CAMP_SESSIONS[1].registrationFormUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-lg border border-[#5B2FA6]/30 bg-[#FFFFFF] hover:bg-[#5B2FA6]/6 text-[#5B2FA6] text-base font-bold tracking-tight transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B2FA6]"
+          >
+            <span>Camp 1 · Dec 21–24</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
 
           <a
             href={`tel:${ACADEMY_BRAND.phone.replace(/[^+\d]/g, '')}`}
-            className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-lg border border-[#5B2FA6]/30 bg-[#FFFFFF] hover:bg-[#5B2FA6]/6 text-[#5B2FA6] text-base font-bold tracking-tight transition-colors duration-150 whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-lg text-[#15131C]/80 hover:text-[#5B2FA6] text-sm font-bold tracking-tight transition-colors duration-150 whitespace-nowrap shrink-0"
           >
             <Phone className="w-4 h-4" aria-hidden="true" />
             <span>Call {ACADEMY_BRAND.phone}</span>

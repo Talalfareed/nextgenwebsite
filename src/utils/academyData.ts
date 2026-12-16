@@ -32,6 +32,69 @@ export interface FaqItem {
   note?: string;
 }
 
+export type CampSessionId = 'camp-2' | 'camp-1';
+
+export interface CampSession {
+  id: CampSessionId;
+  label: string;
+  tabLabel: string;
+  dates: string;
+  shortDates: string;
+  time: string;
+  eyebrow: string;
+  headline: string;
+  summary: string;
+  ctaLabel: string;
+  posterSrc: string;
+  posterAlt: string;
+  registrationFormUrl: string;
+  availabilityNote: string;
+}
+
+export const CAMP_SESSIONS: readonly CampSession[] = [
+  {
+    id: 'camp-2',
+    label: 'Second Camp',
+    tabLabel: 'Camp 2 · Dec 28–31',
+    dates: 'December 28 – December 31',
+    shortDates: 'Dec 28–31',
+    time: '9:00 AM – 12:00 PM',
+    eyebrow: 'Due to Overwhelming Demand · Second Camp',
+    headline: 'SECOND WINTER CAMP.',
+    summary:
+      'Added by overwhelming demand: four mornings (Dec 28–31 · 9:00 AM–12:00 PM) at Jungle Courts in Pickering for boys and girls aged 7–15—$125 total (4 days) with limited spots and proceeds supporting Play It Forward-Durham Outlook.',
+    ctaLabel: 'Reserve Camp 2 Spot',
+    posterSrc: '/assets/aistudio/image_daa6cd9b.png',
+    posterAlt:
+      'NextGen Basketball Academy Second Camp official poster — December 28–31, 9:00 AM–12:00 PM, $125 total at Jungle Courts Pickering',
+    registrationFormUrl: 'https://forms.gle/p2SpfztMjrLPcMCRA',
+    availabilityNote: 'New Session · Limited Spots',
+  },
+  {
+    id: 'camp-1',
+    label: 'Session 1',
+    tabLabel: 'Camp 1 · Dec 21–24',
+    dates: 'December 21 – December 24',
+    shortDates: 'Dec 21–24',
+    time: '9:00 AM – 12:00 PM',
+    eyebrow: 'Original Session · Dec 21–24',
+    headline: 'BASKETBALL WINTER CAMP.',
+    summary:
+      'Four supportive mornings (Dec 21–24 · 9:00 AM–12:00 PM) at Jungle Courts in Pickering for boys and girls aged 7–15 across Durham Region—$125 total registration with proceeds supporting Play It Forward-Durham Outlook.',
+    ctaLabel: 'Reserve Camp 1 Spot',
+    posterSrc: '/assets/aistudio/image_0260e8e6.png',
+    posterAlt: 'NextGen Basketball Academy Basketball Winter Camp official poster — Dec 21–24',
+    registrationFormUrl: 'https://forms.gle/2c77mAtb41YGPy3m6',
+    availabilityNote: 'Session 1 · Dec 21–24',
+  },
+] as const;
+
+export const PRIMARY_CAMP: CampSession = CAMP_SESSIONS[0];
+
+export function getCampSessionById(id: CampSessionId): CampSession {
+  return CAMP_SESSIONS.find((camp) => camp.id === id) ?? PRIMARY_CAMP;
+}
+
 export const ACADEMY_BRAND = {
   name: 'NEXTGEN',
   fullName: 'NextGen Basketball Academy',
@@ -39,8 +102,8 @@ export const ACADEMY_BRAND = {
   agesLabel: 'Ages 7–15 · Pickering & Durham Region',
   logoSrc: '/assets/aistudio/image_da931ea8.png',
   logoAlt: 'NextGen Basketball Academy official purple, gold, and charcoal crest',
-  posterSrc: '/assets/aistudio/image_0260e8e6.png',
-  posterAlt: 'NextGen Basketball Academy Basketball Winter Camp official poster',
+  posterSrc: PRIMARY_CAMP.posterSrc,
+  posterAlt: PRIMARY_CAMP.posterAlt,
   locationNote: 'Jungle Courts · Pickering & Durham Region',
   email: 'nextgenballacademy@gmail.com',
   phone: '289-943-4990',
@@ -49,19 +112,21 @@ export const ACADEMY_BRAND = {
   campFee: '$125',
   siblingDiscount: '$15 off each additional sibling',
   communityPartner: 'Play It Forward-Durham Outlook',
-  registrationFormUrl: 'https://forms.gle/2c77mAtb41YGPy3m6',
+  registrationFormUrl: PRIMARY_CAMP.registrationFormUrl,
+  camp1RegistrationFormUrl: 'https://forms.gle/2c77mAtb41YGPy3m6',
+  camp2RegistrationFormUrl: 'https://forms.gle/p2SpfztMjrLPcMCRA',
 };
 
 export const WINTER_CAMP_INFO = {
-  title: 'Winter Break Basketball Camp',
-  dates: 'December 21 – December 24',
+  title: 'Winter Break Basketball Camps',
+  dates: 'Dec 28–31 (2nd Camp) & Dec 21–24 (Camp 1)',
   time: '9:00 AM – 12:00 PM',
   venue: 'Jungle Courts',
   address: '1420 Bayly St Unit 11, Pickering, ON L1W 3R3',
   ages: 'Ages 7–15 (Boys & Girls)',
   phone: '289-943-4990',
   feeInclusions: [
-    'Full multi-day on-court instruction with certified/experienced coaches',
+    'Full 4-day on-court instruction with certified/experienced coaches',
     'An official NextGen Basketball Academy t-shirt',
     'Day 1 & Final Day Skills Combine tracking',
     'An individualized End-of-Camp Player Report Card & Certificate of Completion',
@@ -202,7 +267,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'Program & Skill Levels',
     question: 'What ages and skill levels can join the camp?',
     answer:
-      'Our Winter Break Camp is open to boys and girls aged 7 to 15 of all skill levels—from complete beginners picking up a basketball for the first time to competitive Rep and House League players looking to sharpen their game.',
+      'Both Winter Break Camp sessions (Second Camp Dec 28–31 and Session 1 Dec 21–24) are open to boys and girls aged 7 to 15 of all skill levels—from complete beginners picking up a basketball for the first time to competitive Rep and House League players looking to sharpen their game.',
   },
   {
     id: 'court-grouping',
@@ -228,13 +293,15 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'location-times',
     category: 'Schedule, Location & Parent Viewing',
-    question: 'Where is the camp held, and what are the session times?',
-    answer: 'All sessions take place at Jungle Courts in Pickering between 9:00 AM and 12:00 PM:',
+    question: 'Where are the camps held, and what are the dates and times?',
+    answer:
+      'All sessions take place at Jungle Courts in Pickering from 9:00 AM to 12:00 PM across two 4-day Winter Break options:',
     bullets: [
-      'Foundations (Ages 7–11): 60-minute daily session',
-      'Development & IQ (Ages 12–15): 90-minute daily session',
+      'Second Camp (New Session): December 28 – 31 · 9:00 AM – 12:00 PM',
+      'Session 1 (Original Camp): December 21 – 24 · 9:00 AM – 12:00 PM',
+      'Divisions: Foundations (Ages 7–11) & Development & IQ (Ages 12–15)',
     ],
-    note: 'Exact court times for each division are confirmed in your welcome email prior to Day 1.',
+    note: 'Exact court arrival details for your selected camp are confirmed in your welcome email prior to Day 1.',
   },
   {
     id: 'parent-viewing',
@@ -269,7 +336,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'Registration, Pricing & Community Impact',
     question: 'How do I complete registration and secure my child\'s spot?',
     answer:
-      'Simply fill out our online registration form and send your $125 e-Transfer to nextgenballacademy@gmail.com with your child\'s full name and age division in the message line. Because spots are strictly capped, registration is confirmed on a first-come, first-served basis once payment is received.',
+      'Choose your preferred camp session (Second Camp Dec 28–31 or Session 1 Dec 21–24), fill out its registration form, and send your $125 e-Transfer to nextgenballacademy@gmail.com with your child\'s full name, age division, and camp dates in the message line. Because spots are strictly capped, registration is confirmed on a first-come, first-served basis once payment is received.',
   },
   {
     id: 'refund-policy',

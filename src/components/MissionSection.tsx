@@ -54,7 +54,7 @@ export function MissionSection() {
 
             <div className="space-y-5 text-base sm:text-[1.0625rem] leading-[1.7] text-[#15131C]/82 max-w-[60ch]">
               <p>
-                NextGen Basketball Academy is launching an intensive, high-energy Winter Break Basketball Camp designed for youth players aged 7–15 across Pickering and the Durham Region. Built around structured skill progression, small-sided competitive play, and positive mentorship, the camp gives young athletes measurable technical growth while supporting the local community, with a portion of all proceeds donated to{' '}
+                NextGen Basketball Academy is running two 4-day Winter Break Basketball Camps—adding a new Second Camp (Dec 28–31) by overwhelming demand alongside Session 1 (Dec 21–24)—designed for youth players aged 7–15 across Pickering and the Durham Region. Built around structured skill progression, small-sided competitive play, and positive mentorship, each camp gives young athletes measurable technical growth while supporting the local community, with a portion of all proceeds donated to{' '}
                 <span className="font-semibold text-[#15131C]">{ACADEMY_BRAND.communityPartner}</span>.
               </p>
               <p>
